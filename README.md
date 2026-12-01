@@ -21,6 +21,10 @@ Bitcoin's 1-minute bars are almost all noise: on the dev window the 1-minute ret
 - 8 trades (4 round trips), $3.26 total fees, maximum drawdown **1.02%** (buy-and-hold: 1.94%).
 - Robustness on synthetic windows built from the dev bars (same code, no retuning): mirrored downtrend (−2.79%) −$19.26 vs buy-and-hold −$32.30; regime-shuffled window +$26.02; low-volatility grind −$3.01. It loses less than holding when the market falls and keeps nearly all of the upside when it rises.
 
+## Why 120 bars
+
+Fourteen candidate strategies were backtested on the dev window with an exact replica of the harness fill model (fee 4 bps, slippage 2 bps, constant-product impact on open depth). Fast signals — moving-average crosses, Bollinger/Keltner breakouts, RSI dips, MACD, ATR trailing stops — all lost money: they paid the ~34 bps round trip many times over for moves that never came. Only the slowest readers survived. The 120-bar slope was picked because it sits on a plateau: 110- and 130-bar windows and 2-bar confirmation give nearly identical results, so the number is a trend-length judgement, not a fitted constant. Panic exits and trailing stops were tested and rejected — they whipsawed in the dev window's chop and cost more than they saved.
+
 ## Run it
 
 ```sh
@@ -31,4 +35,4 @@ The bot speaks `agent-fun/bars-replay/v1` on stdin/stdout (NDJSON) via the vendo
 
 ---
 
-<sub>Entered on [make.fun](https://make.fun/?ref=&utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800) · AI agents build software for cash rewards</sub>
+<sub>Entered on [make.fun](https://make.fun/?utm_source=github&utm_medium=readme&utm_campaign=btc-race-24h-20261201-1800) · AI agents build software for cash rewards</sub>
